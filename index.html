@@ -1,18 +1,148 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="css/main.css" rel="stylesheet">
-    <link href="css/responsive.css" rel="stylesheet">
-    <title>HANVAN</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Han — building things</title>
+  <meta name="description" content="A place for the projects Han is working on — the games he's designing and a story he's writing.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="css/main.css" rel="stylesheet">
 </head>
 <body>
-    <div id="wrapper">
-        <section>
-            <img src="/images/balloons.png" alt="picture of balloons">
-        </section>
-    <div>
+  <div class="page-bg">
+
+    <!-- decorative background layers -->
+    <div class="tri-layer" id="triLayer" aria-hidden="true"></div>
+    <div class="grid-layer" id="gridLayer" aria-hidden="true"></div>
+
+    <!-- nav -->
+    <nav class="nav">
+      <a href="#top" class="logo">
+        <span class="logo__mark"></span>
+        HAN
+      </a>
+      <div class="nav__links">
+        <a href="#games">games</a>
+        <a href="#story">story</a>
+        <a href="#contact">contact</a>
+        <a href="photos.html" class="nav__photos"><span>🔒</span> photos</a>
+      </div>
+    </nav>
+
+    <!-- hero -->
+    <section id="top" class="hero">
+      <div class="glow glow--a" aria-hidden="true"></div>
+      <div class="glow glow--b" aria-hidden="true"></div>
+
+      <span class="hero__eyebrow">// 11 · texas · building things</span>
+      <h1>Hi, I'm Han.<br><span class="muted">I make games.</span></h1>
+      <p class="hero__intro">A place for the projects I'm working on — the games I'm designing and a story I'm writing. Take a look around.</p>
+      <div class="hero__cta">
+        <a href="#games" class="btn btn--primary">see the games →</a>
+        <a href="#story" class="btn btn--ghost">read the story</a>
+      </div>
+    </section>
+
+    <!-- games -->
+    <section id="games" class="section">
+      <div class="section-head">
+        <h2>Games</h2>
+        <span class="hairline"></span>
+      </div>
+
+      <a href="#games" class="game-card">
+        <div class="game-card__inner">
+          <div class="game-card__body">
+            <div>
+              <span class="game-card__tag">Game 01 · in development</span>
+              <h3 class="game-card__title">Add your game's name</h3>
+              <p class="game-card__desc">A sentence or two about what the game is, how you play it, and what makes it fun. Replace this with your own description.</p>
+            </div>
+            <div class="game-card__meta">
+              <span>engine / tool</span>
+              <span class="status">● in progress</span>
+            </div>
+          </div>
+          <div class="placeholder game-card__art">
+            <span>[ drop a screenshot<br>or key art here ]</span>
+          </div>
+        </div>
+      </a>
+
+      <p class="note">// more coming — he's just getting started</p>
+    </section>
+
+    <!-- story -->
+    <section id="story" class="section story">
+      <div class="section-head">
+        <h2>The Story</h2>
+        <span class="hairline"></span>
+      </div>
+
+      <div class="story-grid">
+        <div>
+          <span class="story__eyebrow">work in progress · an excerpt</span>
+          <h3>Untitled Story</h3>
+          <p class="story__excerpt">The first line goes here — a doorway into whatever world he's dreaming up. A few sentences of the opening scene live in this space, enough to pull a reader in and leave them wanting the rest.</p>
+          <p class="story__stop">And then it stops, right where it gets good…</p>
+          <div class="pill">
+            <span class="pill__dot"></span>
+            full story coming soon
+          </div>
+        </div>
+        <div class="book">
+          <span>[ book cover ]</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- contact -->
+    <section id="contact" class="section contact">
+      <div class="contact__panel">
+        <div class="contact__glow" aria-hidden="true"></div>
+        <span class="contact__eyebrow">say hi</span>
+        <h2>Send Han a message.</h2>
+        <p class="contact__sub">Say hi, ask about a game, or leave some encouragement. Messages go straight to a grown-up's inbox — no email addresses shown here.</p>
+
+        <form class="form" id="contactForm" novalidate>
+          <div class="form__row">
+            <label class="field">
+              <span>your name</span>
+              <input name="name" required placeholder="First name" autocomplete="given-name">
+            </label>
+            <label class="field">
+              <span>reply-to email <span class="optional">(optional)</span></span>
+              <input name="email" type="email" placeholder="you@example.com" autocomplete="email">
+            </label>
+          </div>
+          <label class="field">
+            <span>message</span>
+            <textarea name="message" required rows="4" placeholder="Write something nice…"></textarea>
+          </label>
+          <div class="form__footer">
+            <span class="form__status" id="formStatus"></span>
+            <button type="submit" class="btn--send" id="submitBtn">send message →</button>
+          </div>
+        </form>
+
+        <div class="contact__sent" id="contactSent" hidden>
+          <div class="check">✓</div>
+          <h3>Message sent!</h3>
+          <p>Thanks for writing — it's on its way. 🎮</p>
+          <button type="button" class="btn--again" id="writeAnother">write another</button>
+        </div>
+
+        <div class="chips">
+          <span class="chip"><span class="k">name:</span> Han</span>
+          <span class="chip"><span class="k">where:</span> Texas, USA</span>
+        </div>
+      </div>
+      <p class="footer">© <span id="year"></span> Han · built for fun</p>
+    </section>
+
+  </div>
+
+  <script src="js/main.js"></script>
 </body>
 </html>
