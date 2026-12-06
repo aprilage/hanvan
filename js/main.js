@@ -12,25 +12,21 @@ const CONFIG = {
   showGrid: true,
   // Contact form-forwarding service endpoint (Formspree / Basin / Web3Forms).
   // Leave "" for demo mode: shows the success card without sending anything.
-  formEndpoint: "",
+  formEndpoint: "https://formspree.io/f/xgayerjq",
 };
-
-/* Accent color is read from CSS (--accent) so there is one source of truth. */
-const ACCENT = getComputedStyle(document.documentElement)
-  .getPropertyValue("--accent").trim() || "#1e3a8a";
 
 /* ---- Parallax triangles --------------------------------- */
 const TRI_CONFIGS = [
-  { x: 8,  y: 12, size: 120, speed: 0.28, rot: 12,  fill: false },
-  { x: 82, y: 8,  size: 200, speed: 0.5,  rot: -18, fill: true  },
-  { x: 68, y: 40, size: 90,  speed: 0.16, rot: 40,  fill: false },
-  { x: 20, y: 55, size: 260, speed: 0.42, rot: -8,  fill: true  },
-  { x: 90, y: 62, size: 130, speed: 0.22, rot: 24,  fill: false },
-  { x: 4,  y: 80, size: 170, speed: 0.34, rot: -30, fill: true  },
-  { x: 55, y: 88, size: 100, speed: 0.12, rot: 16,  fill: false },
-  { x: 40, y: 22, size: 70,  speed: 0.6,  rot: -46, fill: false },
-  { x: 74, y: 92, size: 150, speed: 0.46, rot: 8,   fill: true  },
-  { x: 30, y: 4,  size: 110, speed: 0.2,  rot: -22, fill: false },
+  { x: 8, y: 12, size: 120, speed: 0.28, rot: 12, fill: false },
+  { x: 82, y: 8, size: 200, speed: 0.5, rot: -18, fill: true },
+  { x: 68, y: 40, size: 90, speed: 0.16, rot: 40, fill: false },
+  { x: 20, y: 55, size: 260, speed: 0.42, rot: -8, fill: true },
+  { x: 90, y: 62, size: 130, speed: 0.22, rot: 24, fill: false },
+  { x: 4, y: 80, size: 170, speed: 0.34, rot: -30, fill: true },
+  { x: 55, y: 88, size: 100, speed: 0.12, rot: 16, fill: false },
+  { x: 40, y: 22, size: 70, speed: 0.6, rot: -46, fill: false },
+  { x: 74, y: 92, size: 150, speed: 0.46, rot: 8, fill: true },
+  { x: 30, y: 4, size: 110, speed: 0.2, rot: -22, fill: false },
 ];
 
 let triEls = [];
@@ -43,7 +39,7 @@ function buildTriangles() {
   triEls = TRI_CONFIGS.map((c, i) => {
     const el = document.createElement("div");
     const useAccent = i % 3 === 0;              // every 3rd triangle is accent-tinted
-    const color = useAccent ? ACCENT : "#e9ebf0";
+    const color = useAccent ? "var(--accent)" : "var(--triangle)";
     el.style.cssText = [
       "position:absolute",
       `left:${c.x}%`,
@@ -52,7 +48,7 @@ function buildTriangles() {
       `height:${c.size}px`,
       "clip-path:polygon(50% 0,0 100%,100% 100%)",
       c.fill
-        ? `background:${color};opacity:${useAccent ? 0.14 : 0.05}`
+        ? `background:${color};opacity:${useAccent ? 0.1 : 0.05}`
         : `background:transparent;border:2px solid ${color};opacity:${useAccent ? 0.22 : 0.1}`,
       "will-change:transform",
       `filter:blur(${c.size > 180 ? 1 : 0}px)`,
@@ -111,7 +107,8 @@ function initContactForm() {
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
           body: JSON.stringify({
-            name, email, message,
+            name, message,
+            email: email || undefined,   // left out when blank
             _subject: "New message from Han's site",
           }),
         });

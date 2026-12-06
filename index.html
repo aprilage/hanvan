@@ -4,10 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Han — building things</title>
-  <meta name="description" content="A place for the projects Han is working on — the games he's designing and a story he's writing.">
+  <meta name="description" content="A place for the projects I'm working on — the game I'm designing and a story I'm writing.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="css/main.css" rel="stylesheet">
+  <script src="js/theme.js"></script>
 </head>
 <body>
   <div class="page-bg">
@@ -23,10 +24,11 @@
         HAN
       </a>
       <div class="nav__links">
-        <a href="#games">games</a>
+        <a href="#games">game</a>
         <a href="#story">story</a>
         <a href="#contact">contact</a>
         <a href="photos.html" class="nav__photos"><span>🔒</span> photos</a>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="light mode, switch to dark mode">light</button>
       </div>
     </nav>
 
@@ -35,11 +37,11 @@
       <div class="glow glow--a" aria-hidden="true"></div>
       <div class="glow glow--b" aria-hidden="true"></div>
 
-      <span class="hero__eyebrow">// 11 · texas · building things</span>
+      <span class="hero__eyebrow">// texas · building things</span>
       <h1>Hi, I'm Han.<br><span class="muted">I make games.</span></h1>
-      <p class="hero__intro">A place for the projects I'm working on — the games I'm designing and a story I'm writing. Take a look around.</p>
+      <p class="hero__intro">A place for the projects I'm working on — the game I'm designing and a story I'm writing. Take a look around.</p>
       <div class="hero__cta">
-        <a href="#games" class="btn btn--primary">see the games →</a>
+        <a href="#games" class="btn btn--primary">see the game →</a>
         <a href="#story" class="btn btn--ghost">read the story</a>
       </div>
     </section>
@@ -47,7 +49,7 @@
     <!-- games -->
     <section id="games" class="section">
       <div class="section-head">
-        <h2>Games</h2>
+        <h2>Game</h2>
         <span class="hairline"></span>
       </div>
 
@@ -64,13 +66,10 @@
               <span class="status">● in progress</span>
             </div>
           </div>
-          <div class="placeholder game-card__art">
-            <span>[ drop a screenshot<br>or key art here ]</span>
-          </div>
         </div>
       </a>
 
-      <p class="note">// more coming — he's just getting started</p>
+      <p class="note">// more coming — I'm just getting started</p>
     </section>
 
     <!-- story -->
@@ -83,16 +82,12 @@
       <div class="story-grid">
         <div>
           <span class="story__eyebrow">work in progress · an excerpt</span>
-          <h3>Untitled Story</h3>
-          <p class="story__excerpt">The first line goes here — a doorway into whatever world he's dreaming up. A few sentences of the opening scene live in this space, enough to pull a reader in and leave them wanting the rest.</p>
-          <p class="story__stop">And then it stops, right where it gets good…</p>
+          <h3>Era 2</h3>
+          <p class="story__excerpt">Waking up and hitting your head on a bunk bed is not the best way to start the first day of college. But luckily my roommate was still asleep, and it was just a little bruise. I really don't know why I chose classes so early, but at least I will have the rest of the day to myself. I got ready for class, opened the door and went out. But as I walked I felt a slight rumbling in the ground, and the rumbling became stronger as I walked down the hall. And just when I was going to open the door. CRACK! The floor broke open, and I was hanging on to a metal bar that broke out of the wall when the floor cracked. “Call Emergency Services?” My phone shouted out as it fell down into the now nonexistent floor. “Why didn’t I buy that flying phone!?” I thought to myself. But after a few more minutes of hanging on thinking of what to do next. The bar broke off, and I fell into the endless void.</p>
           <div class="pill">
             <span class="pill__dot"></span>
             full story coming soon
           </div>
-        </div>
-        <div class="book">
-          <span>[ book cover ]</span>
         </div>
       </div>
     </section>
@@ -102,7 +97,7 @@
       <div class="contact__panel">
         <div class="contact__glow" aria-hidden="true"></div>
         <span class="contact__eyebrow">say hi</span>
-        <h2>Send Han a message.</h2>
+        <h2>Send me a message.</h2>
         <p class="contact__sub">Say hi, ask about a game, or leave some encouragement. Messages go straight to a grown-up's inbox — no email addresses shown here.</p>
 
         <form class="form" id="contactForm" novalidate>
