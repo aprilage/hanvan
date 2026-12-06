@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="css/main.css" rel="stylesheet">
+  <script src="js/theme.js"></script>
 </head>
 <body>
   <div class="page-bg">
@@ -18,7 +19,10 @@
         <span class="logo__mark"></span>
         HAN
       </a>
-      <a href="index.html" class="nav__back">← back to site</a>
+      <div class="nav__links">
+        <a href="index.html" class="nav__back">← back to site</a>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="light mode, switch to dark mode">light</button>
+      </div>
     </nav>
 
     <section class="photos-section">
@@ -27,7 +31,7 @@
       <div class="gate" id="gate">
         <div class="gate__lock">🔒</div>
         <h1>Friends &amp; family only</h1>
-        <p>Enter the access code Han shared with you to see his photos.</p>
+        <p>Enter the access code I shared with you to see my photos.</p>
         <form class="gate__form" id="gateForm">
           <input id="codeInput" placeholder="access code" autocomplete="off" aria-label="access code">
           <button type="submit" class="gate__unlock">unlock →</button>
